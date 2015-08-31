@@ -9,10 +9,13 @@ Note: this howto assumes you know how to install RaspberryPi's OS, use SSH and h
 In this step you will create your online account and add definition of your node. Follow the instructions below:
 
 1. Please create and log into your account using the youtube [guide](https://www.youtube.com/watch?v=Wvgxj_ttqS4). 
+
 2. Click on settings menu (little gear sign) and select "Register Node":
 ![Node registration](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/register_node.png)
+
 3. Enter node name:
 ![Entering node name](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/node_name.png)
+
 4. Click on "Resources" tab and choose the following settings:
 
  Name        | CoAP URI     | Value type | Scaling | Refresh type | Delay | Read only 
@@ -21,15 +24,18 @@ In this step you will create your online account and add definition of your node
  Status      | /node/status | Integer    | 0       | Status       | 15s   | Yes       
  LED         | /node/led    | Integer    | 0       | Connect      | 60s   | No
 
-To add a new resource click on "+" button.
+    To add a new resource click on "+" button.
 ![Adding node resources](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/node_resources.png)
+
 5. Click "Register". Your node should appear on the list (its status is "offline" for now):
 ![Node list](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/node_list.png)
+
 6. Click on node's name, and select "Configure node" from settings menu:
 ![Configure node button](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/configure_node.png)
+
 7. Copy node's serial number from the settings screen and save it for later.
 ![Node's serial number](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/node_serial.png)
-Optionally you may set your node's location as well.
+    Optionally you may set your node's location as well.
 
 ## 2. Setting up hardware
 
@@ -43,35 +49,39 @@ In this step you will connect thermometer and LED to your RaspberryPi.  You will
 Follow the instructions below:
 
 1. Install RaspberryPi operating system on an SD card (for example [Raspbian](https://www.raspbian.org/))
+
 2. Assemble the schematic below:
 ![Circuit schematic](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/sketch_schem.png)
+
 3. You may use breadboard for quick prototyping:
 ![Breadboard drawing](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/sketch_bb.png)
-Schematics were created with [Fritzing](http://fritzing.org).
+    Schematics were created with [Fritzing](http://fritzing.org).
 
 4. Insert card into RaspberryPi, plugin Ethernet cable to Raspberry Pi, power up
+
 5. Log in to your RaspberryPi using SSH
+
 6. Now you have to enable 1-wire support in RaspberryPi. First open the file:
-```bash
-sudo nano /boot/config.txt
-```
-And add the following line at the end of the file:
-```
-dtoverlay=w1-gpio
-```
-Save and close the file and restart the RaspberryPi:
-```bash
-sudo reboot
-```
-You'll be disconnected from SSH. Connect again and verify 1-wire operation:
-```bash
-ls /sys/bus/w1/devices/
-```
-Directory listing should look like below:
-```
-28-000006b30e15  w1_bus_master1
-```
-"28-000006b30e15" or similar identifier is your 1-wire thermometer. If you get only "w1_bus_master" it means that thermometer is not detected. Verify the electrical connections and try again.
+
+        sudo nano /boot/config.txt
+
+    And add the following line at the end of the file:
+
+        dtoverlay=w1-gpio
+
+    Save and close the file and restart the RaspberryPi:
+
+        sudo reboot
+
+    You'll be disconnected from SSH. Connect again and verify 1-wire operation:
+
+        ls /sys/bus/w1/devices/
+
+    Directory listing should look like below:
+
+        28-000006b30e15  w1_bus_master1
+
+    "28-000006b30e15" or similar identifier is your 1-wire thermometer. If you get only "w1_bus_master" it means that thermometer is not detected. Verify the electrical connections and try again.
 
 ## 3. Setting up software
 
@@ -121,3 +131,27 @@ There are two methods to run the client:
 
     With this method the program will run in the background as a daemon. You won't see debug messages on the console, but you don't have to be logged in for the client to operate.
 
+## 4. Accessing measurements
+
+At this stage your RaspberryPi should be sending temperature measurements to smart-connected.us service. You can now access your data:
+
+1. Log in to smart-connected.us account. Your node should be marked as "online":
+![Node online](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/node_online.png)
+2. Click on the node and then click on the button "Add widget":
+![Add widget](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/add_widget.png)
+3. Set parameters for widget:
+
+ Widget type      | Chart                                         
+------------------|-----------------------------------------------
+ Widget label     | Temperature                                   
+ Y axis min value | Min. expected temperature in your application 
+ Y axis max value | Max. expected temperature in your application 
+ Decimal places   | For DS18B20 "1" is fine  
+
+    The settings should look like below:
+![Widget type](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/widget_type.png)
+
+4. Select "Widget measurements" tab and choose data source for the widget - in this case Temperature:
+![Widget measurements](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/widget_measurements.png)
+5. Now you can access your measurements:
+![Chart](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/chart.png)              
