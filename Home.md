@@ -35,9 +35,42 @@ Optionally you may set your node's location as well.
 
 In this step you will connect thermometer and LED to your RaspberryPi.  You will also add 1-wire support to your RaspberryPi's OS. You will need:
 * 1x RaspberryPi with Ethernet port (1B, 1B+ or 2B) and standard accessories: SD card, Ethernet cable, power supply
-* 1x DS18B20 1-Wire Digital Thermometer (Sparkfun | Adafruit)
+* 1x DS18B20 1-Wire Digital Thermometer ([Sparkfun](https://www.sparkfun.com/products/245) | [Adafruit](https://www.adafruit.com/products/374))
 * 1x 4.7k resistor
 * 1x 470 ohm resistor
 * 1x LED (any colour)
+
+Follow the instructions below:
+
+1. Install RaspberryPi operating system on an SD card (for example [Raspbian](https://www.raspbian.org/))
+2. Assemble the schematic below:
+![Circuit schematic](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/sketch_schem.png)
+3. You may use breadboard for quick prototyping:
+![Breadboard drawing](https://github.com/smart-connected/teo-coap-examples/blob/master/blob/images/sketch_bb.png)
+Schematics were created with [Fritzing](http://fritzing.org).
+
+4. Insert card into RaspberryPi, plugin Ethernet cable to Raspberry Pi, power up
+5. Log in to your RaspberryPi using SSH
+6. Now you have to enable 1-wire support in RaspberryPi. First open the file:
+```bash
+sudo nano /boot/config.txt
+```
+And add the following line at the end of the file:
+```
+dtoverlay=w1-gpio
+```
+Save and close the file and restart the RaspberryPi:
+```bash
+sudo reboot
+```
+You'll be disconnected from SSH. Connect again and verify 1-wire operation:
+```bash
+ls /sys/bus/w1/devices/
+```
+Directory listing should look like below:
+```
+28-000006b30e15  w1_bus_master1
+```
+"28-000006b30e15" or similar identifier is your 1-wire thermometer. If you get only "w1_bus_master" it means that thermometer is not detected. Verify the electrical connections and try again.
 
 
