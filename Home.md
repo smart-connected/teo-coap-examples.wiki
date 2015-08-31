@@ -73,4 +73,51 @@ Directory listing should look like below:
 ```
 "28-000006b30e15" or similar identifier is your 1-wire thermometer. If you get only "w1_bus_master" it means that thermometer is not detected. Verify the electrical connections and try again.
 
+## 3. Setting up software
+
+In this step you will install the necessary libraries, and run software that connects to smart-connected.us service. Follow the steps below:
+
+1. Verify connectivity to the Internet (ping smart-connected.us)
+2. Install packages:
+
+        sudo apt-get install python-dev
+        sudo apt-get install python-pip
+        sudo pip install txthings
+        sudo pip install msgpack-python
+        sudo pip install w1thermsensor
+
+3. Install pigpio package by following instructions on its [download page](http://abyz.co.uk/rpi/pigpio/download.html). Installation may take several minutes - be patient.
+4. Clone the repository with smart-connected RaspberryPi client:
+
+        git clone https://github.com/smart-connected/teo-coap-examples.git
+        cd teo-coap-examples
+
+5. Insert your serial number into teo_coap.py file. First open the file:
+
+        nano teo
+
+    Find line:
+
+        UUID = "A85557F1D0161B9B44F3921AE60C496A6DDDBA79AB22262DA605BAA40E51E93D" #Insert your serial number here
+
+    Replace the "UUID" with the serial number you obtained from node registration in step 1.
+
+6. Run pigpio daemon:
+
+        sudo pigpiod
+
+7. Run smart-connected.us client.
+There are two methods to run the client:
+
+  a) As a python script (good for testing):
+
+        python teo_coap.py
+
+    This method is good for preliminary testing - you will see debug messages on the console. However if you logout from RaspberryPi the program will stop running.
+
+  b) With twistd daemonizing tool:
+
+        twistd -y teo_coap.py
+
+    With this method the program will run in the background as a daemon. You won't see debug messages on the console, but you don't have to be logged in for the client to operate.
 
